@@ -1,0 +1,26 @@
+{
+  "model": "ResNet-20",
+  "parameters": 269722,
+  "test_error_pct": 8.19,
+  "test_misclassified": 819,
+  "test_total": 10000,
+  "final_iteration": 64000,
+  "epochs_started": 165,
+  "seed": 2015,
+  "batch_size": 128,
+  "lr": 0.1,
+  "lr_milestones": [
+    32000,
+    48000
+  ],
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "train_images": 50000,
+  "torch_version": "2.9.1+cu126",
+  "cuda_version": "12.6",
+  "cudnn_version": 91002,
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "python": "3.11.14",
+  "checkpoint": "checkpoints/resnet20_final.pt",
+  "training_seconds": 2694.5
+}

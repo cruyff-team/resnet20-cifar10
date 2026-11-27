@@ -1,0 +1,290 @@
+== [1/5] docker build
+Thu, Nov 26, 2026  8:57:57 AM
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 290B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516
+#4 resolve docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516
+#4 ...
+
+#5 [auth] pytorch/pytorch:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#4 [1/2] FROM docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516
+#4 resolve docker.io/pytorch/pytorch:2.9.1-cuda12.6-cudnn9-runtime@sha256:28fb54912f51b59d80f696da9e551ac1da601ce761195f5ff8dd59dccdcd1516 1.6s done
+#4 DONE 1.6s
+
+#6 [2/2] WORKDIR /work
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:366b83c78be71972fe06ae422ec01f12163d4e5fa90ec930a1d2cfc22c8e1f47 done
+#7 exporting config sha256:8ff1f28ee91894f01a5c61ee5b6f4c82e58ed291912a6bec4f9a474bb59b5fc1 done
+#7 exporting attestation manifest sha256:f3f3f6efbd1ef31a3620fa0d2bf7cd1b678672c96291eb4a76f147fa4c4be743 0.1s done
+#7 exporting manifest list sha256:b87f3f075d7acb7434759d0f880a70ac50a07cea5fa5506c05f895c54d808312
+#7 exporting manifest list sha256:b87f3f075d7acb7434759d0f880a70ac50a07cea5fa5506c05f895c54d808312 0.0s done
+#7 naming to docker.io/library/resnet-cifar-he15:1 done
+#7 unpacking to docker.io/library/resnet-cifar-he15:1 0.0s done
+#7 DONE 0.2s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qmgv84kmy57wmt9z5d0xwltiz
+== [2/5] GPU check inside container
+Thu Nov 26 08:58:00 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 575.64.01              Driver Version: 576.80         CUDA Version: 12.9     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3080 ...    On  |   00000000:01:00.0 Off |                  N/A |
+| N/A   41C    P8             11W /   80W |     590MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+torch 2.9.1+cu126 torchvision 0.24.1+cu126 cuda 12.6 available True device NVIDIA GeForce RTX 3080 Laptop GPU
+== [3/5] CIFAR-10 download + checksums
+# sha256
+6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce  cifar-10-python.tar.gz
+f962466ef690d46b226450fb9aadc74ba4bc64a76aa526b5827fe4bc5c7125cb  cifar-10-batches-py/batches.meta
+54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd  cifar-10-batches-py/data_batch_1
+766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8  cifar-10-batches-py/data_batch_2
+0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9  cifar-10-batches-py/data_batch_3
+3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b  cifar-10-batches-py/data_batch_4
+d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154  cifar-10-batches-py/data_batch_5
+4d1c3fb199d6a183ae03f5162b469d7bc04edf2fad9547bd5f224271d52f98e5  cifar-10-batches-py/readme.html
+f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831  cifar-10-batches-py/test_batch
+# md5
+c58f30108f718f92721af3b95e74349a  cifar-10-python.tar.gz
+5ff9c542aee3614f3951f8cda6e48888  cifar-10-batches-py/batches.meta
+c99cafc152244af753f735de768cd75f  cifar-10-batches-py/data_batch_1
+d4bba439e000b95fd0a9bffe97cbabec  cifar-10-batches-py/data_batch_2
+54ebc095f3ab1f0389bbae665268c751  cifar-10-batches-py/data_batch_3
+634d18415352ddfa80567beed471001a  cifar-10-batches-py/data_batch_4
+482c414d41f54cd18b22e5b47cb7c3cb  cifar-10-batches-py/data_batch_5
+82949b010606e8171045e61c60921d12  cifar-10-batches-py/readme.html
+40351d587109b95175f43aff81a1287e  cifar-10-batches-py/test_batch
+== [4/5] train ResNet-20 (seed 2015, 64k iterations)
+torch 2.9.1+cu126  cuda 12.6  cudnn 91002  gpu NVIDIA GeForce RTX 3080 Laptop GPU  seed 2015  iters 64000
+train (50000, 3, 32, 32)  test (10000, 3, 32, 32)
+ResNet-20: 20 weighted layers, 269722 parameters
+epoch=1  iter_end=390  lr=0.1  train_loss=1.61659  train_error_pct=59.40  test_loss=1.31722  test_error_pct=47.35  test_misclassified=4735  seconds=9.1
+epoch=2  iter_end=780  lr=0.1  train_loss=1.11615  train_error_pct=40.15  test_loss=1.12950  test_error_pct=39.15  test_misclassified=3915  seconds=8.2
+epoch=3  iter_end=1170  lr=0.1  train_loss=0.90747  train_error_pct=31.90  test_loss=0.89283  test_error_pct=30.91  test_misclassified=3091  seconds=8.5
+epoch=4  iter_end=1560  lr=0.1  train_loss=0.76515  train_error_pct=26.86  test_loss=0.81116  test_error_pct=28.08  test_misclassified=2808  seconds=5.8
+epoch=5  iter_end=1950  lr=0.1  train_loss=0.68615  train_error_pct=23.69  test_loss=0.95582  test_error_pct=30.21  test_misclassified=3021  seconds=8.4
+epoch=6  iter_end=2340  lr=0.1  train_loss=0.63036  train_error_pct=21.92  test_loss=0.74739  test_error_pct=24.64  test_misclassified=2464  seconds=8.4
+epoch=7  iter_end=2730  lr=0.1  train_loss=0.58358  train_error_pct=20.21  test_loss=0.72272  test_error_pct=24.16  test_misclassified=2416  seconds=6.1
+epoch=8  iter_end=3120  lr=0.1  train_loss=0.55548  train_error_pct=19.36  test_loss=0.69573  test_error_pct=22.32  test_misclassified=2232  seconds=8.4
+epoch=9  iter_end=3510  lr=0.1  train_loss=0.53144  train_error_pct=18.65  test_loss=0.87750  test_error_pct=26.86  test_misclassified=2686  seconds=8.5
+epoch=10  iter_end=3900  lr=0.1  train_loss=0.50393  train_error_pct=17.40  test_loss=0.68136  test_error_pct=22.51  test_misclassified=2251  seconds=8.5
+epoch=11  iter_end=4290  lr=0.1  train_loss=0.47693  train_error_pct=16.54  test_loss=0.53734  test_error_pct=18.22  test_misclassified=1822  seconds=6.2
+epoch=12  iter_end=4680  lr=0.1  train_loss=0.46039  train_error_pct=16.14  test_loss=0.52071  test_error_pct=17.54  test_misclassified=1754  seconds=8.6
+epoch=13  iter_end=5070  lr=0.1  train_loss=0.44627  train_error_pct=15.50  test_loss=0.57580  test_error_pct=19.40  test_misclassified=1940  seconds=8.6
+epoch=14  iter_end=5460  lr=0.1  train_loss=0.43140  train_error_pct=14.91  test_loss=0.51532  test_error_pct=17.53  test_misclassified=1753  seconds=6.2
+epoch=15  iter_end=5850  lr=0.1  train_loss=0.42121  train_error_pct=14.66  test_loss=0.54507  test_error_pct=18.45  test_misclassified=1845  seconds=8.7
+epoch=16  iter_end=6240  lr=0.1  train_loss=0.40245  train_error_pct=13.88  test_loss=0.51474  test_error_pct=17.36  test_misclassified=1736  seconds=8.7
+epoch=17  iter_end=6630  lr=0.1  train_loss=0.39597  train_error_pct=13.75  test_loss=0.56927  test_error_pct=17.97  test_misclassified=1797  seconds=8.7
+epoch=18  iter_end=7020  lr=0.1  train_loss=0.38968  train_error_pct=13.50  test_loss=0.56547  test_error_pct=18.59  test_misclassified=1859  seconds=6.5
+epoch=19  iter_end=7410  lr=0.1  train_loss=0.38033  train_error_pct=13.28  test_loss=0.54712  test_error_pct=17.78  test_misclassified=1778  seconds=8.7
+epoch=20  iter_end=7800  lr=0.1  train_loss=0.37392  train_error_pct=13.06  test_loss=0.51167  test_error_pct=17.50  test_misclassified=1750  seconds=8.8
+epoch=21  iter_end=8190  lr=0.1  train_loss=0.36821  train_error_pct=12.85  test_loss=0.52424  test_error_pct=17.00  test_misclassified=1700  seconds=6.5
+epoch=22  iter_end=8580  lr=0.1  train_loss=0.35951  train_error_pct=12.58  test_loss=0.69274  test_error_pct=21.72  test_misclassified=2172  seconds=8.8
+epoch=23  iter_end=8970  lr=0.1  train_loss=0.35092  train_error_pct=12.29  test_loss=0.79593  test_error_pct=23.86  test_misclassified=2386  seconds=8.8
+epoch=24  iter_end=9360  lr=0.1  train_loss=0.34453  train_error_pct=12.00  test_loss=0.67142  test_error_pct=20.59  test_misclassified=2059  seconds=6.5
+epoch=25  iter_end=9750  lr=0.1  train_loss=0.34031  train_error_pct=11.92  test_loss=0.48822  test_error_pct=15.31  test_misclassified=1531  seconds=8.8
+epoch=26  iter_end=10140  lr=0.1  train_loss=0.33195  train_error_pct=11.52  test_loss=0.50396  test_error_pct=16.27  test_misclassified=1627  seconds=9.0
+epoch=27  iter_end=10530  lr=0.1  train_loss=0.32957  train_error_pct=11.52  test_loss=0.49147  test_error_pct=16.04  test_misclassified=1604  seconds=9.0
+epoch=28  iter_end=10920  lr=0.1  train_loss=0.32664  train_error_pct=11.42  test_loss=0.47006  test_error_pct=15.54  test_misclassified=1554  seconds=6.6
+epoch=29  iter_end=11310  lr=0.1  train_loss=0.32564  train_error_pct=11.46  test_loss=0.48480  test_error_pct=15.17  test_misclassified=1517  seconds=9.2
+epoch=30  iter_end=11700  lr=0.1  train_loss=0.31592  train_error_pct=11.05  test_loss=0.41844  test_error_pct=13.88  test_misclassified=1388  seconds=9.0
+epoch=31  iter_end=12090  lr=0.1  train_loss=0.31345  train_error_pct=11.02  test_loss=0.47298  test_error_pct=15.22  test_misclassified=1522  seconds=6.6
+epoch=32  iter_end=12480  lr=0.1  train_loss=0.30672  train_error_pct=10.79  test_loss=0.52048  test_error_pct=16.25  test_misclassified=1625  seconds=8.9
+epoch=33  iter_end=12870  lr=0.1  train_loss=0.30902  train_error_pct=10.84  test_loss=0.49806  test_error_pct=15.71  test_misclassified=1571  seconds=8.9
+epoch=34  iter_end=13260  lr=0.1  train_loss=0.30145  train_error_pct=10.56  test_loss=0.47468  test_error_pct=15.35  test_misclassified=1535  seconds=6.6
+epoch=35  iter_end=13650  lr=0.1  train_loss=0.30073  train_error_pct=10.45  test_loss=0.51713  test_error_pct=16.23  test_misclassified=1623  seconds=8.9
+epoch=36  iter_end=14040  lr=0.1  train_loss=0.29570  train_error_pct=10.29  test_loss=0.43646  test_error_pct=13.92  test_misclassified=1392  seconds=8.9
+epoch=37  iter_end=14430  lr=0.1  train_loss=0.29571  train_error_pct=10.38  test_loss=0.44646  test_error_pct=14.57  test_misclassified=1457  seconds=8.9
+epoch=38  iter_end=14820  lr=0.1  train_loss=0.28689  train_error_pct=10.02  test_loss=0.44893  test_error_pct=14.75  test_misclassified=1475  seconds=6.7
+epoch=39  iter_end=15210  lr=0.1  train_loss=0.28883  train_error_pct=10.20  test_loss=0.45414  test_error_pct=14.36  test_misclassified=1436  seconds=9.9
+epoch=40  iter_end=15600  lr=0.1  train_loss=0.28933  train_error_pct=10.12  test_loss=0.44444  test_error_pct=14.11  test_misclassified=1411  seconds=10.7
+epoch=41  iter_end=15990  lr=0.1  train_loss=0.28449  train_error_pct=9.91  test_loss=0.42816  test_error_pct=13.70  test_misclassified=1370  seconds=9.2
+epoch=42  iter_end=16380  lr=0.1  train_loss=0.27565  train_error_pct=9.61  test_loss=0.39498  test_error_pct=12.44  test_misclassified=1244  seconds=12.2
+epoch=43  iter_end=16770  lr=0.1  train_loss=0.27866  train_error_pct=9.81  test_loss=0.42581  test_error_pct=13.77  test_misclassified=1377  seconds=10.1
+epoch=44  iter_end=17160  lr=0.1  train_loss=0.27591  train_error_pct=9.63  test_loss=0.51201  test_error_pct=15.76  test_misclassified=1576  seconds=12.7
+epoch=45  iter_end=17550  lr=0.1  train_loss=0.27646  train_error_pct=9.59  test_loss=0.61266  test_error_pct=17.64  test_misclassified=1764  seconds=14.3
+epoch=46  iter_end=17940  lr=0.1  train_loss=0.27508  train_error_pct=9.62  test_loss=0.42956  test_error_pct=14.62  test_misclassified=1462  seconds=13.8
+epoch=47  iter_end=18330  lr=0.1  train_loss=0.26990  train_error_pct=9.50  test_loss=0.43405  test_error_pct=13.72  test_misclassified=1372  seconds=15.4
+epoch=48  iter_end=18720  lr=0.1  train_loss=0.26426  train_error_pct=9.32  test_loss=0.46770  test_error_pct=14.54  test_misclassified=1454  seconds=16.8
+epoch=49  iter_end=19110  lr=0.1  train_loss=0.26827  train_error_pct=9.27  test_loss=0.57495  test_error_pct=17.24  test_misclassified=1724  seconds=15.8
+epoch=50  iter_end=19500  lr=0.1  train_loss=0.27209  train_error_pct=9.47  test_loss=0.50262  test_error_pct=15.90  test_misclassified=1590  seconds=18.4
+epoch=51  iter_end=19890  lr=0.1  train_loss=0.26403  train_error_pct=9.22  test_loss=0.47167  test_error_pct=16.05  test_misclassified=1605  seconds=17.5
+epoch=52  iter_end=20280  lr=0.1  train_loss=0.26379  train_error_pct=9.23  test_loss=0.51711  test_error_pct=15.36  test_misclassified=1536  seconds=20.6
+epoch=53  iter_end=20670  lr=0.1  train_loss=0.26434  train_error_pct=9.17  test_loss=0.42526  test_error_pct=13.26  test_misclassified=1326  seconds=19.9
+epoch=54  iter_end=21060  lr=0.1  train_loss=0.25847  train_error_pct=9.06  test_loss=0.60161  test_error_pct=17.44  test_misclassified=1744  seconds=26.0
+epoch=55  iter_end=21450  lr=0.1  train_loss=0.26073  train_error_pct=9.17  test_loss=0.51299  test_error_pct=16.60  test_misclassified=1660  seconds=31.7
+epoch=56  iter_end=21840  lr=0.1  train_loss=0.26114  train_error_pct=9.06  test_loss=0.51767  test_error_pct=15.63  test_misclassified=1563  seconds=23.1
+epoch=57  iter_end=22230  lr=0.1  train_loss=0.25535  train_error_pct=8.94  test_loss=0.45827  test_error_pct=14.57  test_misclassified=1457  seconds=29.4
+epoch=58  iter_end=22620  lr=0.1  train_loss=0.25490  train_error_pct=9.02  test_loss=0.57174  test_error_pct=17.39  test_misclassified=1739  seconds=31.2
+epoch=59  iter_end=23010  lr=0.1  train_loss=0.25370  train_error_pct=8.86  test_loss=0.49434  test_error_pct=15.90  test_misclassified=1590  seconds=25.2
+epoch=60  iter_end=23400  lr=0.1  train_loss=0.26410  train_error_pct=9.30  test_loss=0.42651  test_error_pct=13.99  test_misclassified=1399  seconds=14.4
+epoch=61  iter_end=23790  lr=0.1  train_loss=0.24753  train_error_pct=8.76  test_loss=0.39890  test_error_pct=12.91  test_misclassified=1291  seconds=19.0
+epoch=62  iter_end=24180  lr=0.1  train_loss=0.25351  train_error_pct=8.98  test_loss=0.44854  test_error_pct=14.37  test_misclassified=1437  seconds=22.8
+epoch=63  iter_end=24570  lr=0.1  train_loss=0.24696  train_error_pct=8.70  test_loss=0.49587  test_error_pct=14.91  test_misclassified=1491  seconds=22.2
+epoch=64  iter_end=24960  lr=0.1  train_loss=0.24701  train_error_pct=8.74  test_loss=0.44929  test_error_pct=13.84  test_misclassified=1384  seconds=25.0
+epoch=65  iter_end=25350  lr=0.1  train_loss=0.24987  train_error_pct=8.73  test_loss=0.43076  test_error_pct=13.78  test_misclassified=1378  seconds=28.0
+epoch=66  iter_end=25740  lr=0.1  train_loss=0.24697  train_error_pct=8.68  test_loss=0.43658  test_error_pct=13.59  test_misclassified=1359  seconds=20.5
+epoch=67  iter_end=26130  lr=0.1  train_loss=0.24248  train_error_pct=8.52  test_loss=0.44106  test_error_pct=13.56  test_misclassified=1356  seconds=27.5
+epoch=68  iter_end=26520  lr=0.1  train_loss=0.24444  train_error_pct=8.56  test_loss=0.42979  test_error_pct=13.52  test_misclassified=1352  seconds=22.7
+epoch=69  iter_end=26910  lr=0.1  train_loss=0.24460  train_error_pct=8.65  test_loss=0.51000  test_error_pct=15.42  test_misclassified=1542  seconds=21.7
+epoch=70  iter_end=27300  lr=0.1  train_loss=0.24603  train_error_pct=8.56  test_loss=0.40362  test_error_pct=12.84  test_misclassified=1284  seconds=26.5
+epoch=71  iter_end=27690  lr=0.1  train_loss=0.23989  train_error_pct=8.57  test_loss=0.40206  test_error_pct=12.52  test_misclassified=1252  seconds=27.1
+epoch=72  iter_end=28080  lr=0.1  train_loss=0.23975  train_error_pct=8.51  test_loss=0.46173  test_error_pct=14.85  test_misclassified=1485  seconds=26.3
+epoch=73  iter_end=28470  lr=0.1  train_loss=0.24569  train_error_pct=8.57  test_loss=0.48372  test_error_pct=14.26  test_misclassified=1426  seconds=24.8
+epoch=74  iter_end=28860  lr=0.1  train_loss=0.24017  train_error_pct=8.41  test_loss=0.44913  test_error_pct=13.42  test_misclassified=1342  seconds=29.1
+epoch=75  iter_end=29250  lr=0.1  train_loss=0.23746  train_error_pct=8.28  test_loss=0.37267  test_error_pct=12.36  test_misclassified=1236  seconds=23.8
+epoch=76  iter_end=29640  lr=0.1  train_loss=0.23895  train_error_pct=8.38  test_loss=0.47789  test_error_pct=14.30  test_misclassified=1430  seconds=25.8
+epoch=77  iter_end=30030  lr=0.1  train_loss=0.23874  train_error_pct=8.30  test_loss=0.46374  test_error_pct=13.70  test_misclassified=1370  seconds=34.6
+epoch=78  iter_end=30420  lr=0.1  train_loss=0.24162  train_error_pct=8.58  test_loss=0.38307  test_error_pct=12.12  test_misclassified=1212  seconds=52.4
+epoch=79  iter_end=30810  lr=0.1  train_loss=0.23161  train_error_pct=8.10  test_loss=0.41149  test_error_pct=12.78  test_misclassified=1278  seconds=30.3
+epoch=80  iter_end=31200  lr=0.1  train_loss=0.23863  train_error_pct=8.35  test_loss=0.43292  test_error_pct=13.12  test_misclassified=1312  seconds=44.9
+epoch=81  iter_end=31590  lr=0.1  train_loss=0.23371  train_error_pct=8.27  test_loss=0.44215  test_error_pct=13.75  test_misclassified=1375  seconds=23.1
+epoch=82  iter_end=31980  lr=0.1  train_loss=0.23111  train_error_pct=8.14  test_loss=0.46672  test_error_pct=13.93  test_misclassified=1393  seconds=24.6
+epoch=83  iter_end=32370  lr=0.1->0.01  train_loss=0.15868  train_error_pct=5.40  test_loss=0.26768  test_error_pct=8.90  test_misclassified=890  seconds=27.4
+epoch=84  iter_end=32760  lr=0.01  train_loss=0.12094  train_error_pct=4.02  test_loss=0.26714  test_error_pct=8.92  test_misclassified=892  seconds=29.3
+epoch=85  iter_end=33150  lr=0.01  train_loss=0.11030  train_error_pct=3.66  test_loss=0.27036  test_error_pct=8.76  test_misclassified=876  seconds=34.7
+epoch=86  iter_end=33540  lr=0.01  train_loss=0.10129  train_error_pct=3.37  test_loss=0.27454  test_error_pct=8.74  test_misclassified=874  seconds=35.2
+epoch=87  iter_end=33930  lr=0.01  train_loss=0.09541  train_error_pct=3.18  test_loss=0.27971  test_error_pct=8.67  test_misclassified=867  seconds=36.4
+epoch=88  iter_end=34320  lr=0.01  train_loss=0.09186  train_error_pct=3.11  test_loss=0.28037  test_error_pct=8.44  test_misclassified=844  seconds=22.5
+epoch=89  iter_end=34710  lr=0.01  train_loss=0.09008  train_error_pct=3.05  test_loss=0.28146  test_error_pct=8.52  test_misclassified=852  seconds=22.7
+epoch=90  iter_end=35100  lr=0.01  train_loss=0.08379  train_error_pct=2.83  test_loss=0.28457  test_error_pct=8.45  test_misclassified=845  seconds=29.9
+epoch=91  iter_end=35490  lr=0.01  train_loss=0.08054  train_error_pct=2.66  test_loss=0.28363  test_error_pct=8.49  test_misclassified=849  seconds=32.3
+epoch=92  iter_end=35880  lr=0.01  train_loss=0.07794  train_error_pct=2.57  test_loss=0.28594  test_error_pct=8.36  test_misclassified=836  seconds=23.7
+epoch=93  iter_end=36270  lr=0.01  train_loss=0.07627  train_error_pct=2.57  test_loss=0.28737  test_error_pct=8.33  test_misclassified=833  seconds=26.6
+epoch=94  iter_end=36660  lr=0.01  train_loss=0.07435  train_error_pct=2.55  test_loss=0.30017  test_error_pct=8.70  test_misclassified=870  seconds=28.9
+epoch=95  iter_end=37050  lr=0.01  train_loss=0.07082  train_error_pct=2.38  test_loss=0.29581  test_error_pct=8.36  test_misclassified=836  seconds=26.2
+epoch=96  iter_end=37440  lr=0.01  train_loss=0.06890  train_error_pct=2.35  test_loss=0.29406  test_error_pct=8.41  test_misclassified=841  seconds=35.6
+epoch=97  iter_end=37830  lr=0.01  train_loss=0.06859  train_error_pct=2.32  test_loss=0.29289  test_error_pct=8.10  test_misclassified=810  seconds=24.5
+epoch=98  iter_end=38220  lr=0.01  train_loss=0.06510  train_error_pct=2.23  test_loss=0.29188  test_error_pct=8.27  test_misclassified=827  seconds=34.4
+epoch=99  iter_end=38610  lr=0.01  train_loss=0.06424  train_error_pct=2.16  test_loss=0.30540  test_error_pct=8.36  test_misclassified=836  seconds=31.0
+epoch=100  iter_end=39000  lr=0.01  train_loss=0.06339  train_error_pct=2.12  test_loss=0.30321  test_error_pct=8.53  test_misclassified=853  seconds=24.0
+epoch=101  iter_end=39390  lr=0.01  train_loss=0.06270  train_error_pct=2.09  test_loss=0.30043  test_error_pct=8.39  test_misclassified=839  seconds=29.5
+epoch=102  iter_end=39780  lr=0.01  train_loss=0.05994  train_error_pct=1.98  test_loss=0.30514  test_error_pct=8.27  test_misclassified=827  seconds=34.8
+epoch=103  iter_end=40170  lr=0.01  train_loss=0.05726  train_error_pct=1.90  test_loss=0.31085  test_error_pct=8.21  test_misclassified=821  seconds=24.9
+epoch=104  iter_end=40560  lr=0.01  train_loss=0.05640  train_error_pct=1.95  test_loss=0.31616  test_error_pct=8.47  test_misclassified=847  seconds=32.0
+epoch=105  iter_end=40950  lr=0.01  train_loss=0.05805  train_error_pct=2.02  test_loss=0.32478  test_error_pct=8.76  test_misclassified=876  seconds=32.2
+epoch=106  iter_end=41340  lr=0.01  train_loss=0.05532  train_error_pct=1.95  test_loss=0.32194  test_error_pct=8.48  test_misclassified=848  seconds=30.8
+epoch=107  iter_end=41730  lr=0.01  train_loss=0.05294  train_error_pct=1.81  test_loss=0.32162  test_error_pct=8.55  test_misclassified=855  seconds=30.3
+epoch=108  iter_end=42120  lr=0.01  train_loss=0.05360  train_error_pct=1.81  test_loss=0.32013  test_error_pct=8.26  test_misclassified=826  seconds=28.1
+epoch=109  iter_end=42510  lr=0.01  train_loss=0.05177  train_error_pct=1.69  test_loss=0.33097  test_error_pct=8.52  test_misclassified=852  seconds=28.2
+epoch=110  iter_end=42900  lr=0.01  train_loss=0.05226  train_error_pct=1.79  test_loss=0.33005  test_error_pct=8.54  test_misclassified=854  seconds=40.1
+epoch=111  iter_end=43290  lr=0.01  train_loss=0.05081  train_error_pct=1.66  test_loss=0.33173  test_error_pct=8.57  test_misclassified=857  seconds=26.8
+epoch=112  iter_end=43680  lr=0.01  train_loss=0.04837  train_error_pct=1.51  test_loss=0.33183  test_error_pct=8.30  test_misclassified=830  seconds=33.1
+epoch=113  iter_end=44070  lr=0.01  train_loss=0.04957  train_error_pct=1.63  test_loss=0.32749  test_error_pct=8.45  test_misclassified=845  seconds=11.0
+epoch=114  iter_end=44460  lr=0.01  train_loss=0.04747  train_error_pct=1.61  test_loss=0.32833  test_error_pct=8.56  test_misclassified=856  seconds=12.3
+epoch=115  iter_end=44850  lr=0.01  train_loss=0.04688  train_error_pct=1.57  test_loss=0.33445  test_error_pct=8.55  test_misclassified=855  seconds=12.2
+epoch=116  iter_end=45240  lr=0.01  train_loss=0.04520  train_error_pct=1.50  test_loss=0.32880  test_error_pct=8.41  test_misclassified=841  seconds=9.3
+epoch=117  iter_end=45630  lr=0.01  train_loss=0.04524  train_error_pct=1.55  test_loss=0.33157  test_error_pct=8.50  test_misclassified=850  seconds=10.9
+epoch=118  iter_end=46020  lr=0.01  train_loss=0.04458  train_error_pct=1.53  test_loss=0.33988  test_error_pct=8.34  test_misclassified=834  seconds=10.5
+epoch=119  iter_end=46410  lr=0.01  train_loss=0.04174  train_error_pct=1.37  test_loss=0.34495  test_error_pct=8.45  test_misclassified=845  seconds=8.1
+epoch=120  iter_end=46800  lr=0.01  train_loss=0.04344  train_error_pct=1.50  test_loss=0.34345  test_error_pct=8.41  test_misclassified=841  seconds=10.2
+epoch=121  iter_end=47190  lr=0.01  train_loss=0.04230  train_error_pct=1.47  test_loss=0.34864  test_error_pct=8.58  test_misclassified=858  seconds=10.7
+epoch=122  iter_end=47580  lr=0.01  train_loss=0.04104  train_error_pct=1.33  test_loss=0.35752  test_error_pct=8.35  test_misclassified=835  seconds=7.8
+epoch=123  iter_end=47970  lr=0.01  train_loss=0.04210  train_error_pct=1.45  test_loss=0.35693  test_error_pct=8.64  test_misclassified=864  seconds=11.5
+epoch=124  iter_end=48360  lr=0.01->0.001  train_loss=0.03721  train_error_pct=1.22  test_loss=0.33923  test_error_pct=8.22  test_misclassified=822  seconds=7.6
+epoch=125  iter_end=48750  lr=0.001  train_loss=0.03373  train_error_pct=1.06  test_loss=0.34012  test_error_pct=8.16  test_misclassified=816  seconds=10.0
+epoch=126  iter_end=49140  lr=0.001  train_loss=0.03227  train_error_pct=0.99  test_loss=0.33687  test_error_pct=8.21  test_misclassified=821  seconds=10.2
+epoch=127  iter_end=49530  lr=0.001  train_loss=0.03214  train_error_pct=1.01  test_loss=0.33964  test_error_pct=8.18  test_misclassified=818  seconds=8.0
+epoch=128  iter_end=49920  lr=0.001  train_loss=0.03143  train_error_pct=0.96  test_loss=0.33910  test_error_pct=8.16  test_misclassified=816  seconds=9.9
+epoch=129  iter_end=50310  lr=0.001  train_loss=0.03116  train_error_pct=0.93  test_loss=0.33900  test_error_pct=8.19  test_misclassified=819  seconds=10.1
+epoch=130  iter_end=50700  lr=0.001  train_loss=0.03045  train_error_pct=0.91  test_loss=0.33968  test_error_pct=8.29  test_misclassified=829  seconds=10.3
+epoch=131  iter_end=51090  lr=0.001  train_loss=0.02861  train_error_pct=0.89  test_loss=0.33700  test_error_pct=8.23  test_misclassified=823  seconds=11.2
+epoch=132  iter_end=51480  lr=0.001  train_loss=0.03019  train_error_pct=0.95  test_loss=0.33817  test_error_pct=8.16  test_misclassified=816  seconds=6.0
+epoch=133  iter_end=51870  lr=0.001  train_loss=0.02950  train_error_pct=0.89  test_loss=0.34026  test_error_pct=8.21  test_misclassified=821  seconds=8.9
+epoch=134  iter_end=52260  lr=0.001  train_loss=0.02918  train_error_pct=0.87  test_loss=0.33582  test_error_pct=8.07  test_misclassified=807  seconds=10.0
+epoch=135  iter_end=52650  lr=0.001  train_loss=0.02829  train_error_pct=0.84  test_loss=0.33749  test_error_pct=8.13  test_misclassified=813  seconds=10.0
+epoch=136  iter_end=53040  lr=0.001  train_loss=0.02768  train_error_pct=0.81  test_loss=0.34096  test_error_pct=8.26  test_misclassified=826  seconds=8.1
+epoch=137  iter_end=53430  lr=0.001  train_loss=0.02985  train_error_pct=0.87  test_loss=0.33904  test_error_pct=8.06  test_misclassified=806  seconds=10.0
+epoch=138  iter_end=53820  lr=0.001  train_loss=0.02863  train_error_pct=0.83  test_loss=0.34006  test_error_pct=8.18  test_misclassified=818  seconds=9.8
+epoch=139  iter_end=54210  lr=0.001  train_loss=0.02828  train_error_pct=0.87  test_loss=0.34076  test_error_pct=8.09  test_misclassified=809  seconds=7.5
+epoch=140  iter_end=54600  lr=0.001  train_loss=0.02763  train_error_pct=0.82  test_loss=0.33999  test_error_pct=8.06  test_misclassified=806  seconds=9.8
+epoch=141  iter_end=54990  lr=0.001  train_loss=0.02700  train_error_pct=0.75  test_loss=0.34033  test_error_pct=8.07  test_misclassified=807  seconds=9.8
+epoch=142  iter_end=55380  lr=0.001  train_loss=0.02753  train_error_pct=0.81  test_loss=0.34217  test_error_pct=8.08  test_misclassified=808  seconds=7.4
+epoch=143  iter_end=55770  lr=0.001  train_loss=0.02691  train_error_pct=0.76  test_loss=0.33875  test_error_pct=7.98  test_misclassified=798  seconds=9.6
+epoch=144  iter_end=56160  lr=0.001  train_loss=0.02652  train_error_pct=0.79  test_loss=0.34165  test_error_pct=8.01  test_misclassified=801  seconds=9.8
+epoch=145  iter_end=56550  lr=0.001  train_loss=0.02717  train_error_pct=0.84  test_loss=0.33919  test_error_pct=8.11  test_misclassified=811  seconds=7.4
+epoch=146  iter_end=56940  lr=0.001  train_loss=0.02777  train_error_pct=0.79  test_loss=0.34145  test_error_pct=8.01  test_misclassified=801  seconds=9.7
+epoch=147  iter_end=57330  lr=0.001  train_loss=0.02575  train_error_pct=0.76  test_loss=0.33964  test_error_pct=8.10  test_misclassified=810  seconds=9.7
+epoch=148  iter_end=57720  lr=0.001  train_loss=0.02681  train_error_pct=0.78  test_loss=0.34507  test_error_pct=8.11  test_misclassified=811  seconds=7.6
+epoch=149  iter_end=58110  lr=0.001  train_loss=0.02606  train_error_pct=0.79  test_loss=0.34297  test_error_pct=8.22  test_misclassified=822  seconds=9.9
+epoch=150  iter_end=58500  lr=0.001  train_loss=0.02565  train_error_pct=0.75  test_loss=0.34458  test_error_pct=8.15  test_misclassified=815  seconds=9.9
+epoch=151  iter_end=58890  lr=0.001  train_loss=0.02610  train_error_pct=0.78  test_loss=0.34398  test_error_pct=8.15  test_misclassified=815  seconds=8.2
+epoch=152  iter_end=59280  lr=0.001  train_loss=0.02597  train_error_pct=0.75  test_loss=0.34486  test_error_pct=8.12  test_misclassified=812  seconds=9.9
+epoch=153  iter_end=59670  lr=0.001  train_loss=0.02576  train_error_pct=0.77  test_loss=0.34405  test_error_pct=8.04  test_misclassified=804  seconds=10.0
+epoch=154  iter_end=60060  lr=0.001  train_loss=0.02667  train_error_pct=0.80  test_loss=0.34668  test_error_pct=8.16  test_misclassified=816  seconds=7.7
+epoch=155  iter_end=60450  lr=0.001  train_loss=0.02635  train_error_pct=0.77  test_loss=0.34747  test_error_pct=8.12  test_misclassified=812  seconds=9.7
+epoch=156  iter_end=60840  lr=0.001  train_loss=0.02381  train_error_pct=0.67  test_loss=0.34650  test_error_pct=8.08  test_misclassified=808  seconds=9.7
+epoch=157  iter_end=61230  lr=0.001  train_loss=0.02640  train_error_pct=0.78  test_loss=0.34453  test_error_pct=8.08  test_misclassified=808  seconds=7.6
+epoch=158  iter_end=61620  lr=0.001  train_loss=0.02660  train_error_pct=0.77  test_loss=0.34653  test_error_pct=8.01  test_misclassified=801  seconds=9.6
+epoch=159  iter_end=62010  lr=0.001  train_loss=0.02511  train_error_pct=0.71  test_loss=0.34610  test_error_pct=8.14  test_misclassified=814  seconds=9.7
+epoch=160  iter_end=62400  lr=0.001  train_loss=0.02497  train_error_pct=0.71  test_loss=0.34701  test_error_pct=8.05  test_misclassified=805  seconds=9.8
+epoch=161  iter_end=62790  lr=0.001  train_loss=0.02556  train_error_pct=0.73  test_loss=0.34452  test_error_pct=8.03  test_misclassified=803  seconds=9.9
+epoch=162  iter_end=63180  lr=0.001  train_loss=0.02525  train_error_pct=0.75  test_loss=0.34346  test_error_pct=8.02  test_misclassified=802  seconds=6.0
+epoch=163  iter_end=63570  lr=0.001  train_loss=0.02566  train_error_pct=0.78  test_loss=0.34565  test_error_pct=8.11  test_misclassified=811  seconds=9.6
+epoch=164  iter_end=63960  lr=0.001  train_loss=0.02465  train_error_pct=0.71  test_loss=0.34592  test_error_pct=8.20  test_misclassified=820  seconds=8.7
+epoch=165  iter_end=64000  lr=0.001  train_loss=0.02463  train_error_pct=0.82  test_loss=0.34520  test_error_pct=8.19  test_misclassified=819  seconds=1.6
+{
+  "model": "ResNet-20",
+  "parameters": 269722,
+  "test_error_pct": 8.19,
+  "test_misclassified": 819,
+  "test_total": 10000,
+  "final_iteration": 64000,
+  "epochs_started": 165,
+  "seed": 2015,
+  "batch_size": 128,
+  "lr": 0.1,
+  "lr_milestones": [
+    32000,
+    48000
+  ],
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "train_images": 50000,
+  "torch_version": "2.9.1+cu126",
+  "cuda_version": "12.6",
+  "cudnn_version": 91002,
+  "gpu_name": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "python": "3.11.14",
+  "checkpoint": "checkpoints/resnet20_final.pt",
+  "training_seconds": 2694.5
+}
+== [5/5] standalone eval from checkpoint
+device: cuda
+checkpoint: checkpoints/resnet20_final.pt (ResNet-20, seed 2015, iterations 64000)
+test images: 10000
+misclassified: 819
+test error: 8.19%
+mean test cross-entropy: 0.34520
+final_metrics.json says 819 misclassified -> MATCH
+Thu, Nov 26, 2026  9:43:47 AM
+== done

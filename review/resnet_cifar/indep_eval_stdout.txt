@@ -1,0 +1,10 @@
+md5 data_batch_1 OK
+md5 data_batch_2 OK
+md5 data_batch_3 OK
+md5 data_batch_4 OK
+md5 data_batch_5 OK
+md5 test_batch OK
+n = 3 iters = 64000 seed = 2015
+trainable parameters: 269722
+train images: 50000  max |my mean - ckpt mean| = 2.977633306588956e-08
+test: n=10000 misclassified=819 error=8.19% mean_CE=0.34520

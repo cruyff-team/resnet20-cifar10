@@ -1,0 +1,7 @@
+device: cuda
+checkpoint: checkpoints/resnet20_final.pt (ResNet-20, seed 2015, iterations 64000)
+test images: 10000
+misclassified: 819
+test error: 8.19%
+mean test cross-entropy: 0.34520
+final_metrics.json says 819 misclassified -> MATCH
